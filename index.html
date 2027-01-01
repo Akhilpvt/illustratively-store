@@ -147,7 +147,7 @@ nav a:hover::after{right:0}
       <p>A jar of 60 tiny feelings in 6 flavours. Pick your mood, grab a chit, read it, feel it. The gift for anyone whose dil needs a lil masala.</p>
       <div class="cta">
         <button class="btn bo" data-add="dil-pickle">Add to bag · ₹549</button>
-        <a class="btn bl" href="#shop">View product</a>
+        <a class="btn wa" data-buy="dil-pickle" href="#" target="_blank" rel="noopener">Buy on WhatsApp</a>
       </div>
       <div class="facts"><div><b>60</b>chits per jar</div><div><b>6</b>mood flavours</div><div><b>550 ml</b>glass jar</div></div>
     </div>
@@ -344,8 +344,17 @@ body.open #bag{transform:none}
 .tot b{font-size:22px}
 .err{color:#c0002a;font-weight:600;font-size:14px;margin:0;min-height:1.2em}
 .wa{background:#25d366;color:#05301a}
-#toast{position:fixed;left:50%;bottom:24px;z-index:60;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transform:translate(-50%,140%);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-#toast.show{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:90px;z-index:60;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:.35s cubic-bezier(.3,1.6,.5,1)}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+#wafab{position:fixed;right:20px;bottom:20px;z-index:35;display:flex;align-items:center;gap:10px;text-decoration:none}
+#wafab i{width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px rgba(37,211,102,.45);position:relative;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#wafab i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:pulse 2.4s ease-out infinite}
+#wafab svg{width:32px;height:32px;fill:#fff}
+#wafab span{background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;opacity:0;transform:translateX(10px);transition:.25s;pointer-events:none;white-space:nowrap}
+#wafab:hover i{transform:scale(1.08) rotate(-8deg)}
+#wafab:hover span,#wafab.hi span{opacity:1;transform:none}
+body.open #wafab{opacity:0;pointer-events:none}
+@media(max-width:600px){#wafab{right:14px;bottom:14px}#wafab i{width:54px;height:54px}}
 #dot{position:fixed;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--o);pointer-events:none;z-index:90;mix-blend-mode:multiply;transition:width .2s,height .2s;display:none}
 @media (pointer:fine){#dot{display:block}}
 </style>
@@ -355,7 +364,7 @@ body.open #bag{transform:none}
   <div class="scroll">
     <div id="items"></div>
     <div class="fm" id="fm">
-      <b style="margin-top:6px">Delivery details</b>
+      <b style="margin-top:6px">Delivery details <small style="color:var(--mute);font-weight:500">(optional, or just share them in chat)</small></b>
       <label>Name<input id="name" autocomplete="name" placeholder="Full name"></label>
       <div class="two"><label>Phone<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label><label>Pincode<input id="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code" placeholder="500068"></label></div>
       <label>Address<textarea id="addr" autocomplete="street-address" placeholder="House no, street, area, city"></textarea></label>
@@ -369,6 +378,7 @@ body.open #bag{transform:none}
     <small style="color:var(--mute);text-align:center">We'll confirm delivery charges &amp; share UPI details on WhatsApp.</small>
   </div>
 </aside>
+<a id="wafab" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><span>Chat with us</span><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.5 1.8 6.5L3 29l6.9-1.8c1.9 1 4 1.6 6.1 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.9 4.8-10.6 10.7-10.6s10.7 4.8 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2s0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.3 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></i></a>
 <div id="toast" role="status"></div>
 <div id="dot"></div>
 
@@ -455,6 +465,7 @@ body.open #bag{transform:none}
       <div class="buy">
         <div class="step"><button id="pm" aria-label="One less">−</button><span id="pqv">1</span><button id="pp" aria-label="One more">+</button></div>
         <button class="btn bo" id="padd">Add to bag</button>
+        <a class="btn wa" id="pbuy" href="#" target="_blank" rel="noopener">Buy on WhatsApp</a>
       </div>
       <details open><summary>What's in the box</summary><ul>${p0.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></details>
       <details><summary>Delivery &amp; payment</summary><ul><li>Hyderabad: quick local delivery</li><li>All over India: shipped with tracking</li><li>Pay by UPI after we confirm on WhatsApp</li></ul></details>
@@ -519,8 +530,9 @@ body.open #bag{transform:none}
     const ids = Object.keys(bag).filter(k => bag[k] > 0), v = id => $(id).value.trim();
     const total = ids.reduce((a, k) => a + bag[k] * live.find(p => p.id === k).price, 0);
     const lines = ['Hi Illustratively! I want to place an order ✦', '', ...ids.map(k => { const p = live.find(x => x.id === k); return `• ${p.name} × ${bag[k]} = ${rs(p.price * bag[k])}`; }),
-      `Total: ${rs(total)} + delivery`, '', `Name: ${v('name')}`, `Phone: ${v('phone')}`, `Address: ${v('addr')}`, `Pincode: ${v('pin')}`];
-    if (v('gift')) lines.push(`Gift note: ${v('gift')}`);
+      `Total: ${rs(total)} + delivery`];
+    const det = [['Name','name'],['Phone','phone'],['Address','addr'],['Pincode','pin'],['Gift note','gift']].filter(([, id]) => v(id));
+    if (det.length) lines.push('', ...det.map(([l, id]) => `${l}: ${v(id)}`)); else lines.push('', "I'll share my delivery details here.");
     $('checkout').href = wa(lines.join('\n'));
   }
   $('items').addEventListener('click', e => {
@@ -533,9 +545,8 @@ body.open #bag{transform:none}
   });
   ['name','phone','pin','addr','gift'].forEach(id => $(id).addEventListener('input', link));
   $('checkout').addEventListener('click', e => {
-    const miss = [['name','name'],['phone','phone'],['addr','address']].filter(([id]) => !$(id).value.trim()).map(x => x[1]);
-    if (!/^\d{6}$/.test($('pin').value.trim())) miss.push('6-digit pincode');
-    if (miss.length) { e.preventDefault(); $('err').textContent = 'Please add your ' + miss.join(', ') + '.'; return; }
+    const p = $('pin').value.trim();
+    if (p && !/^\d{6}$/.test(p)) { e.preventDefault(); $('err').textContent = 'Pincode should be 6 digits (or leave it empty).'; return; }
     $('err').textContent = ''; link();
   });
   const open = () => document.body.classList.add('open'), close = () => document.body.classList.remove('open');
@@ -556,6 +567,12 @@ body.open #bag{transform:none}
   const hi = wa('Hi Illustratively! I have a question.');
   $('wa2').href = hi; $('wa2').textContent = 'WhatsApp ' + S.whatsappShown;
   $('ig').href = 'https://instagram.com/' + S.instagram; $('ig').textContent = 'Instagram @' + S.instagram;
+  const buyMsg = (p, q) => wa(`Hi Illustratively! I want to buy ${q > 1 ? q + ' × ' : ''}${p.name} (${rs(p.price * q)} + delivery). Please share the next steps ✦`);
+  document.querySelectorAll('[data-buy]').forEach(a => { a.href = buyMsg(live.find(p => p.id === a.dataset.buy), 1); });
+  const pbuy = () => { $('pbuy').href = buyMsg(p0, pq); };
+  pbuy(); $('pm').addEventListener('click', pbuy); $('pp').addEventListener('click', pbuy);
+  $('wafab').href = wa('Hi Illustratively! 👋 I have a question.');
+  setTimeout(() => { $('wafab').classList.add('hi'); setTimeout(() => $('wafab').classList.remove('hi'), 3500); }, 4000);
   $('yr').textContent = new Date().getFullYear();
   render();
 }
