@@ -564,14 +564,14 @@ body.open #wafab{opacity:0;pointer-events:none}
   }
 
   /* ---------- links ---------- */
-  const hi = wa('Hi Illustratively! I have a question.');
+  const hi = wa('Hi Illustratively! 🧡 I was just browsing your store and would love some help picking something special.');
   $('wa2').href = hi; $('wa2').textContent = 'WhatsApp ' + S.whatsappShown;
   $('ig').href = 'https://instagram.com/' + S.instagram; $('ig').textContent = 'Instagram @' + S.instagram;
   const buyMsg = (p, q) => wa(`Hi Illustratively! I want to buy ${q > 1 ? q + ' × ' : ''}${p.name} (${rs(p.price * q)} + delivery). Please share the next steps ✦`);
   document.querySelectorAll('[data-buy]').forEach(a => { a.href = buyMsg(live.find(p => p.id === a.dataset.buy), 1); });
   const pbuy = () => { $('pbuy').href = buyMsg(p0, pq); };
   pbuy(); $('pm').addEventListener('click', pbuy); $('pp').addEventListener('click', pbuy);
-  $('wafab').href = wa('Hi Illustratively! 👋 I have a question.');
+  $('wafab').href = wa('Hi Illustratively! 🧡 I was just browsing your store and would love some help picking something special.');
   setTimeout(() => { $('wafab').classList.add('hi'); setTimeout(() => $('wafab').classList.remove('hi'), 3500); }, 4000);
   $('yr').textContent = new Date().getFullYear();
   render();
